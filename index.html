@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Younes Aiman portfolio</title>
+<meta name="claude:search" content="Cinematic 3D portfolio of a full-stack software engineer, telling the story of his 2026 achievements. After a short intro with key numbers, a small astronaut avatar jumps between glowing platforms floating in deep space while the camera follows behind like a film; each landing opens that step's story, lesson and tech. Dark space theme with green glow, stars, a ringed planet and nebulae; like a 3D level map or an interactive space-journey timeline.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#03050b;--ink:#e8f3ee;--soft:#9fb3c0;--g:#00e07a;--gl:#5dffb4;--glass:rgba(7,14,26,.74);--line:rgba(120,255,190,.2);--red:#ff9b6a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow:hidden}
+[hidden]{display:none!important}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.05;margin:0}
+p{margin:0 0 14px}
+a{color:var(--gl)}
+button{font:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gl);outline-offset:3px}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:manipulation;cursor:grab}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none;border:1.5px solid rgba(232,243,238,.6);color:var(--ink);background:rgba(255,255,255,.04);cursor:pointer}
+.btn.p{background:var(--g);border-color:var(--g);color:#03140b}
+.btn:disabled{opacity:.3;cursor:default}
+
+.top{position:fixed;top:0;left:0;right:0;z-index:6;display:flex;align-items:center;gap:14px;padding:12px max(3vw,16px);pointer-events:none}
+.top>*{pointer-events:auto}
+.brand{font:700 20px "Space Grotesk",sans-serif;margin-right:auto;color:var(--ink);text-decoration:none}
+.brand i{font-style:normal;color:var(--g)}
+.count{font:600 15px "Space Grotesk",sans-serif;color:var(--soft);background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:8px 14px}
+.top .btn{min-height:40px;padding:0 16px;font-size:15px;background:var(--glass);backdrop-filter:blur(10px)}
+
+/* overlays */
+.ov{position:fixed;inset:0;z-index:5;display:flex;align-items:center;overflow-y:auto;padding:84px max(6vw,16px) 40px;background:linear-gradient(90deg,rgba(3,5,11,.94),rgba(3,5,11,.78) 48%,rgba(3,5,11,.15))}
+.ov .in{max-width:660px;animation:rise .8s ease-out}
+.kicker{display:inline-flex;align-items:center;gap:8px;color:var(--gl);font:600 15px "Space Grotesk",sans-serif;margin-bottom:14px}
+.kicker::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--g);box-shadow:0 0 14px var(--g)}
+.ov h1{font-size:clamp(44px,7vw,84px);letter-spacing:-.02em}
+.ov h1 span{display:block;font-size:.36em;font-weight:500;color:var(--soft);letter-spacing:0;margin-top:14px;line-height:1.25}
+.ov .lead{font-size:clamp(17px,1.6vw,19px);color:#c9d8e0;margin-top:18px;max-width:58ch}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:24px 0 26px}
+.nums div{border-top:2px solid var(--g);padding-top:10px}
+.nums b{display:block;font:700 clamp(30px,3.6vw,44px) "Space Grotesk",sans-serif;line-height:1;color:var(--gl)}
+.nums span{display:block;font-size:14px;color:var(--soft);margin-top:6px;line-height:1.35}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hint{font-size:14px;color:var(--soft);margin-top:16px}
+.hint kbd{font:600 13px Inter;border:1px solid var(--line);border-radius:6px;padding:1px 7px;background:rgba(255,255,255,.05)}
+
+/* story panel */
+.panel{position:fixed;z-index:3;right:max(2.4vw,16px);top:74px;bottom:92px;width:min(450px,38vw);overflow-y:auto;background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:22px;padding:22px 22px 18px;transition:opacity .35s,transform .35s;scrollbar-width:thin}
+.panel.out{opacity:0;transform:translateY(18px);pointer-events:none}
+.panel.in{animation:rise .55s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.when{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin-bottom:10px}
+.when b{font:700 17px "Space Grotesk",sans-serif;color:var(--gl)}
+.when span{font-size:14px;color:var(--soft)}
+.panel h2{font-size:clamp(26px,2.4vw,32px);margin-bottom:12px}
+.panel p{font-size:16px;color:#d3e0e6}
+.tag{display:inline-block;font:600 13px Inter;color:var(--red);border:1px solid currentColor;border-radius:999px;padding:1px 9px;margin-bottom:12px}
+.lesson{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;background:rgba(0,224,122,.09);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:4px 0 16px;font-size:15px}
+.lesson b{font-family:"Space Grotesk";background:var(--g);color:#03140b;border-radius:8px;padding:1px 8px;font-size:14px;white-space:nowrap}
+.panel h4{font:500 14px Inter,sans-serif;color:var(--soft);margin:0 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.chips span{font-size:13px;font-weight:500;background:rgba(93,255,180,.1);color:var(--gl);border-radius:6px;padding:3px 9px}
+.go{display:flex;flex-wrap:wrap;gap:8px}
+.go a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);font-weight:600;font-size:15px;text-decoration:none}
+.commits{border-radius:12px;background:#000;color:#d6f5e4;padding:12px 14px;font:13px/1.7 ui-monospace,"Cascadia Code",Consolas,monospace;overflow-x:auto;margin:0 0 16px;border:1px solid #ffffff14}
+.commits div{white-space:nowrap}
+.commits b{color:#3ddc93;font-weight:600}
+.commits u{color:#7f978b;text-decoration:none}
+.feat{list-style:none;margin:0 0 16px;padding:0;font-size:15px}
+.feat li{padding:5px 0 5px 20px;position:relative;color:#d3e0e6}
+.feat li::before{content:"";position:absolute;left:2px;top:13px;width:8px;height:8px;border-radius:50%;background:var(--g);box-shadow:0 0 8px var(--g)}
+.bars{margin:0 0 16px}
+.bars div{display:grid;grid-template-columns:minmax(0,6.5em) minmax(0,1fr) 2.2em;gap:10px;align-items:center;margin:7px 0;font-size:14px}
+.bars i{display:block;height:10px;border-radius:5px;background:var(--g);box-shadow:0 0 10px #00e07a80}
+.bars em{font-style:normal;font-weight:600;text-align:end}
+
+/* controls */
+.ctrl{position:fixed;z-index:4;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:var(--glass);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;padding:7px}
+.ctrl .btn{min-height:44px}
+.dots{display:flex}
+.dots button{width:30px;height:44px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.dots button::after{content:"";width:11px;height:11px;border-radius:50%;border:2px solid #4d6b86;transition:all .3s}
+.dots button.done::after{background:var(--g);border-color:var(--g)}
+.dots button.on::after{width:15px;height:15px;background:var(--gl);border-color:var(--gl);box-shadow:0 0 12px var(--g)}
+
+/* finale */
+.fin{background:rgba(3,5,11,.9);backdrop-filter:blur(10px);justify-content:center}
+body.fin-open .panel,body.fin-open .ctrl{visibility:hidden}
+.fin .in{max-width:900px;width:100%}
+.fin h2{font-size:clamp(40px,6vw,72px);letter-spacing:-.02em}
+.fin h2 span{color:var(--gl)}
+.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:26px 0}
+.tools h4{font:500 16px "Space Grotesk",sans-serif;margin:0 0 6px;padding-bottom:6px;border-bottom:2px solid var(--g)}
+.tools p{font-size:14px;color:var(--soft);margin:0}
+.mail{font-size:17px;margin:18px 0 0}
+.loading{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:2;font-size:14px;color:var(--soft)}
+
+/* plain fallback when 3D is unavailable */
+body.flat{background:radial-gradient(1200px 600px at 80% 10%,#0c3b32 0,transparent 60%),radial-gradient(900px 600px at 10% 90%,#0f2550 0,transparent 60%),var(--bg)}
+body.flat #c{display:none}
+body.flat .panel{left:50%;right:auto;transform:translateX(-50%);width:min(640px,calc(100% - 32px))}
+body.flat .panel.out{transform:translateX(-50%)}
+
+@media(max-width:900px){
+  .panel,body.flat .panel{left:12px;right:12px;width:auto;transform:none;top:auto;bottom:80px;max-height:42%;padding:18px 16px 14px}
+  .panel h2{font-size:24px}
+  .ctrl{bottom:12px;padding:5px}
+  .dots button{width:22px}
+  .ctrl .btn{padding:0 14px}
+  .ctrl .btn .t{display:none}
+  .nums{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tools{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ov{background:rgba(3,5,11,.82);align-items:flex-start}
+  .count{display:none}
+}
+@media(prefers-reduced-motion:reduce){.ov .in,.panel.in{animation:none}.panel{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<header class="top">
+  <a class="brand" href="#" id="home">Younes<i>.</i></a>
+  <span class="count" id="count" hidden>Step 0 of 8</span>
+  <button class="btn" type="button" id="toContact">Contact</button>
+</header>
+
+<section class="ov" id="intro" aria-label="Introduction">
+  <div class="in">
+    <div class="kicker">My 2026, as a journey</div>
+    <h1>Younes Aiman<span>Full-stack engineer in Cairo, backend first. I build the systems behind products and the apps on top of them.</span></h1>
+    <p class="lead">This year I went from a team graduation project, an AI-native ERP, to running three client systems at once: a gym's whole operation, and a transport platform whose backend I'm rebuilding and whose two mobile apps I'm building. Here it is in nine steps, one percent at a time.</p>
+    <div class="nums">
+      <div><b>182</b><span>pull requests merged since October</span></div>
+      <div><b>3</b><span>client products: a gym ERP and two mobile apps</span></div>
+      <div><b>2</b><span>apps sent to Google Play and the App Store</span></div>
+      <div><b>37.8×</b><span>what 1% better a day becomes in a year</span></div>
+    </div>
+    <div class="row">
+      <button class="btn p" type="button" id="startBtn">Launch the journey ▸</button>
+      <button class="btn" type="button" id="skipBtn">Skip to contact</button>
+    </div>
+    <p class="hint">Use <kbd>←</kbd> <kbd>→</kbd>, the dots, or tap a platform to jump.</p>
+  </div>
+</section>
+
+<aside class="panel out" id="panel" aria-live="polite" hidden></aside>
+
+<nav class="ctrl" id="ctrl" aria-label="Journey steps" hidden>
+  <button class="btn" type="button" id="prev" aria-label="Previous step">◂<span class="t">Back</span></button>
+  <div class="dots" id="dots"></div>
+  <button class="btn p" type="button" id="next" aria-label="Next step"><span class="t" id="nextT">Next</span>▸</button>
+</nav>
+
+<section class="ov fin" id="outro" aria-label="Contact" hidden>
+  <div class="in">
+    <div class="kicker">Day 366 starts tomorrow</div>
+    <h2>Want to be the <span>next step?</span></h2>
+    <p class="lead">I'm open to full-stack and backend roles, and to freelance work that needs a solid API, the system behind it, or the apps on top.</p>
+    <div class="tools">
+      <div><h4>Backend</h4><p>Node.js, TypeScript, AdonisJS, NestJS, Express, REST, WebSockets</p></div>
+      <div><h4>Data</h4><p>PostgreSQL, MySQL, MongoDB, SQLite with Prisma, Lucid ORM</p></div>
+      <div><h4>Apps</h4><p>Expo, React Native, React, Inertia, Electron, Tailwind CSS</p></div>
+      <div><h4>Habits</h4><p>Thin controllers, service layer, RBAC, small PRs, every review finding fixed</p></div>
+    </div>
+    <div class="row">
+      <a class="btn p" href="https://www.linkedin.com/in/younes-aiman-93b005249/">LinkedIn</a>
+      <a class="btn" href="https://github.com/Younes115">GitHub</a>
+      <button class="btn" type="button" id="replay">Replay the journey ↺</button>
+    </div>
+    <p class="mail">Email: <a href="mailto:y01094779205@gmail.com">y01094779205@gmail.com</a></p>
+  </div>
+</section>
+
+<div class="loading" id="loading">Loading the universe…</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const start=new Date(2025,11,15);
+const day=(y,m,d)=>Math.round((new Date(y,m-1,d)-start)/864e5);
+const steps=[
+ {d:0,short:"SPARC: grad ERP",date:"Nov 2025 – May 2026",t:"Graduation project: an AI-native ERP",tag:"Team project, private repo",
+  p:"Where my 2026 took off. SPARC is our graduation project: an AI-native ERP with core, sales, purchase, warehouse, analytics and AI-agent modules on AdonisJS and PostgreSQL. I was the second-biggest contributor on a team of four, working on the backend: data-analytics endpoints such as discount impact, the sales and purchase APIs, and a full refactor of the API test suite.",
+  l:"Tests are part of the product. I rewrote ours around shared fixtures and a few golden rules, so every module is tested the same way.",
+  extra:`<ul class="feat"><li>Analytics endpoints for sales, purchasing, inventory and discount impact</li><li>API test suites for the core, sales and analytics modules, rebuilt on shared fixtures and transactions</li><li>A risk report on the sales module's integration, plus sequence diagrams of key flows</li></ul>`,
+  s:["AdonisJS","PostgreSQL","TypeScript","Japa tests","Docker","98 commits"]},
+ {d:day(2026,2,27),short:"Barber booking",date:"February 2026",t:"Ship something real",
+  p:"A barber shop needed bookings, so I built them. First as a quick app on Vercel, then rebuilt properly as a modern monolith with AdonisJS and Inertia: server-side routing with the feel of a single-page app.",
+  l:"A small thing live beats a big thing planned. The rewrite only happened because version one existed.",
+  s:["AdonisJS","Inertia","React"],links:[["Code","https://github.com/Younes115/barber-system-v2"],["Live version","https://barber-hair-cut-weld.vercel.app"]]},
+ {d:day(2026,8,1),short:"REST task API",date:"August 2026",t:"Make the boring parts solid",
+  p:"Back to fundamentals with a REST task API in Node.js: predictable routes, validated input, clear errors. Nothing flashy, which is exactly the point.",
+  l:"Good APIs are boring. Nobody should have to guess what an endpoint does.",
+  s:["Node.js","REST","JavaScript"],links:[["Code","https://github.com/Younes115/task_api"]]},
+ {d:day(2026,10,1),short:"Auth + live chat",date:"Early October 2026",t:"See one tool through another",
+  p:"Two quick experiments in one week. A NestJS auth module with DTOs and guards, to compare its structure with Adonis. And a real-time chat on Socket.IO with presence, typing indicators and Arabic and English layouts.",
+  l:"Using a second framework is the fastest way to understand the first one.",
+  s:["NestJS","Socket.IO","Express"],links:[["Chat code","https://github.com/Younes115/real_time_chat"],["Auth code","https://github.com/Younes115/nest_auth"]]},
+ {d:day(2026,10,5),short:"River Health Club",date:"5 October 2026",t:"A real client, a real system",
+  p:"River Health Club needed more than a website, so I'm building their whole operation. A public site that's live today, a member portal with personal QR codes, a reception desk that scans QR or ID cards and sells walk-in sessions, refunds that need an admin's approval, audit logs, and a finance dashboard with Excel export. All in Arabic, right to left.",
+  l:"A review finding is a gift. Every one becomes its own fix commit, so the history shows how the code got better:",
+  extra:`<div class="commits" aria-label="Real commit messages"><div><b>fix</b>(reports): cap a report range at five years <u>(code-review)</u></div><div><b>fix</b>(reports): read every summary figure from one snapshot <u>(code-review)</u></div><div><b>fix</b>(reports): S28 reads unlimited sessions aloud <u>(self-review #1)</u></div><div><b>test</b>(reports): range cap, export redirect, and a timing bound <u>(code-review)</u></div></div>`,
+  s:["AdonisJS 6","Inertia","PostgreSQL","TypeScript","64 merged PRs"],links:[["riverhealthclub.com","https://riverhealthclub.com/"]]},
+ {d:day(2026,10,20),short:"Transport platform",date:"20 October 2026",t:"Full-stack on a transport platform",tag:"Client project, private",
+  p:"I joined a transport platform built to move people safely, whatever the trip, as its full-stack engineer with my focus on the backend. I'm rebuilding the backend and building both mobile apps, starting with the passenger app, where people follow a ride live from pickup to drop-off.",
+  l:"Own the whole path. When you know the backend, the app on top gets simpler.",
+  extra:`<ul class="feat"><li>Backend rebuild: the APIs and data behind trips, tracking and notifications</li><li>Live tracking with predicted motion, route snapping and accurate ETAs on the Google Routes API</li><li>Push notifications on Android and iOS, with a notification centre grouped by day</li></ul>`,
+  s:["Node.js","Expo","React Native","TypeScript","Firebase"]},
+ {d:day(2026,11,17),short:"Driver app",date:"17 November 2026",t:"The other side of the ride",tag:"Client project, private",
+  p:"Then the second app, for drivers. Passengers tap an NFC wristband to check in and out, the people waiting for them hear at once when they're checked out, and drivers accept, reject or withdraw trip requests. A round trip now runs as two independent legs, from the database up to the screen.",
+  l:"Build for the person under pressure. A driver has seconds, not minutes.",
+  extra:`<div class="bars" aria-label="Merged pull requests per app"><div><span>Passenger app</span><i style="width:100%"></i><em>74</em></div><div><span>Driver app</span><i style="width:59.5%"></i><em>44</em></div></div>`,
+  s:["Expo","React Native","NFC","Push"]},
+ {d:day(2026,11,21),short:"Offline POS",date:"21 November 2026",t:"Work without the internet",
+  p:"A shop selling footwear and bags needed a point of sale that keeps working when the connection doesn't. An Electron desktop app with a strict split between main and renderer processes, and local SQLite through Prisma.",
+  l:"Offline-first is a design decision, not a fallback.",
+  s:["Electron","React","Prisma","SQLite"],links:[["Code","https://github.com/Younes115/POS_Elfarouk"]]},
+ {d:365,short:"In the stores",date:"Today, 15 December 2026",t:"The highest platform, for today",
+  p:"Both apps went through EAS builds, Play upload-key signing, TestFlight and App Store submission, store listings and screenshots, while the backend rebuild carries on. 182 pull requests merged since October. Look back down: the first platforms barely left the ground. That's compounding.",
+  l:"Day 365 is just the day before Day 366.",
+  s:["EAS","Google Play","App Store"]}
+];
+const N=steps.length,mult=d=>1.01**d;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const panel=$('panel'),ctrl=$('ctrl'),intro=$('intro'),outro=$('outro');
+let cur=0,busy=false,queued=null,started=false,W3=null;
+
+$('dots').innerHTML=steps.map((s,i)=>`<button type="button" data-i="${i}" aria-label="Step ${i}: ${esc(s.short)}"></button>`).join('');
+const dots=[...$('dots').children];
+
+const fillPanel=i=>{
+  const s=steps[i];
+  panel.innerHTML=`<div class="when"><b>Step ${i} · Day ${s.d}</b><span>${esc(s.date)} · ${mult(s.d).toFixed(1)}×</span></div>
+  ${s.tag?`<span class="tag">${esc(s.tag)}</span>`:''}
+  <h2>${esc(s.t)}</h2>
+  <p>${esc(s.p)}</p>
+  <div class="lesson"><b>+1%</b><span>${esc(s.l)}</span></div>
+  ${s.extra||''}
+  <h4>Built with</h4>
+  <div class="chips">${s.s.map(x=>`<span>${esc(x)}</span>`).join('')}</div>
+  ${s.links?`<h4>See it</h4><div class="go">${s.links.map(([t,u])=>`<a href="${esc(u)}">${esc(t)} ↗</a>`).join('')}</div>`:''}`;
+  panel.scrollTop=0;
+  panel.classList.remove('out','in');void panel.offsetWidth;panel.classList.add('in');
+};
+const setUI=i=>{
+  dots.forEach((d,j)=>{d.classList.toggle('done',j<i);d.classList.toggle('on',j===i);if(j===i)d.setAttribute('aria-current','step');else d.removeAttribute('aria-current')});
+  $('count').textContent=`Step ${i} of ${N-1}`;
+  $('prev').disabled=i===0;
+  $('nextT').textContent=i===N-1?'Finale':'Next';
+};
+
+const goTo=async i=>{
+  i=Math.max(0,Math.min(N-1,i));
+  if(busy){queued=i;return}
+  if(i===cur){fillPanel(i);setUI(i);return}
+  busy=true;panel.classList.remove('in');panel.classList.add('out');
+  if(W3){const far=Math.abs(i-cur)>2;while(cur!==i){const nx=far?i:cur+Math.sign(i-cur);setUI(nx);await W3.jump(cur,nx);cur=nx}}
+  else cur=i;
+  fillPanel(cur);setUI(cur);busy=false;
+  if(queued!==null){const q=queued;queued=null;goTo(q)}
+};
+const begin=()=>{
+  if(started)return;started=true;
+  intro.hidden=true;closeFin();ctrl.hidden=false;panel.hidden=false;$('count').hidden=false;
+  document.body.classList.add('playing');
+  if(W3)W3.follow();
+  const show=()=>{fillPanel(cur);setUI(cur)};
+  setUI(cur);
+  if(W3&&!reduce)setTimeout(show,1600);else show();
+};
+const finale=()=>{outro.hidden=false;document.body.classList.add('fin-open');$('replay').focus({preventScroll:true})};
+const closeFin=()=>{outro.hidden=true;document.body.classList.remove('fin-open')};
+
+$('startBtn').addEventListener('click',begin);
+$('skipBtn').addEventListener('click',()=>{intro.hidden=true;finale()});
+$('toContact').addEventListener('click',()=>{intro.hidden=true;finale()});
+$('home').addEventListener('click',e=>{e.preventDefault();closeFin();if(!started)intro.hidden=false});
+$('replay').addEventListener('click',()=>{closeFin();if(!started)begin();else goTo(0)});
+$('next').addEventListener('click',()=>{cur===N-1&&!busy?finale():goTo(cur+1)});
+$('prev').addEventListener('click',()=>goTo(cur-1));
+dots.forEach(d=>d.addEventListener('click',()=>goTo(+d.dataset.i)));
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!outro.hidden){closeFin();if(!started)intro.hidden=false;return}
+  if(!outro.hidden)return;
+  if(e.key==='ArrowRight'){e.preventDefault();if(!started)begin();else if(cur===N-1&&!busy)finale();else goTo(cur+1)}
+  if(e.key==='ArrowLeft'&&started){e.preventDefault();goTo(cur-1)}
+});
+
+/* ---------- 3D world ---------- */
+const makeWorld=()=>{
+  const T=THREE,V=T.Vector3;
+  const canvas=$('c');
+  const ren=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
+  ren.setPixelRatio(Math.min(devicePixelRatio||1,1.75));
+  ren.outputEncoding=T.sRGBEncoding;
+  const scene=new T.Scene();
+  scene.background=new T.Color(0x03050b);
+  scene.fog=new T.FogExp2(0x03050b,0.0045);
+  const cam=new T.PerspectiveCamera(52,1,0.1,4000);
+  scene.add(new T.HemisphereLight(0x9fd8ff,0x0a1020,0.6));
+  const key=new T.DirectionalLight(0xfff1de,1.25);key.position.set(-40,60,30);scene.add(key);
+  const rim=new T.DirectionalLight(0x3ddc93,0.8);rim.position.set(40,-10,-50);scene.add(rim);
+
+  const starLayer=(n,size,op)=>{const p=new Float32Array(n*3);for(let i=0;i<n;i++){const u=Math.random()*2-1,th=Math.random()*6.2832,r=700+Math.random()*700,s=Math.sqrt(1-u*u);p[i*3]=r*s*Math.cos(th);p[i*3+1]=r*u;p[i*3+2]=r*s*Math.sin(th)}
+    const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(p,3));
+    const pts=new T.Points(g,new T.PointsMaterial({color:0xffffff,size,sizeAttenuation:false,transparent:true,opacity:op,fog:false,depthWrite:false}));scene.add(pts);return pts};
+  const s1=starLayer(2800,1.2,.75),s2=starLayer(300,2.4,1);
+
+  const glowTex=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');const g=x.createRadialGradient(128,128,0,128,128,128);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.22,'rgba(255,255,255,.5)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,256,256);return new T.CanvasTexture(c)})();
+  const glow=(color,scale,op,pos,parent=scene,fog=false)=>{const s=new T.Sprite(new T.SpriteMaterial({map:glowTex,color,transparent:true,opacity:op,blending:T.AdditiveBlending,depthWrite:false,fog}));s.scale.set(scale,scale,1);s.position.copy(pos);parent.add(s);return s};
+  glow(0x0e7a62,900,.32,new V(420,120,-700));
+  glow(0x1d4aa0,1000,.28,new V(-500,-80,-800));
+  glow(0x0b6a44,800,.22,new V(700,260,400));
+  glow(0x163a7a,700,.2,new V(-300,300,600));
+
+  const planet=new T.Mesh(new T.SphereGeometry(80,56,56),new T.MeshStandardMaterial({color:0x11495a,roughness:.95,fog:false}));
+  planet.position.set(380,60,-420);scene.add(planet);
+  glow(0x3fe0b0,330,.3,planet.position);
+  const pring=new T.Mesh(new T.RingGeometry(110,165,120),new T.MeshBasicMaterial({color:0x7fe9c8,side:T.DoubleSide,transparent:true,opacity:.2,fog:false,depthWrite:false}));
+  pring.position.copy(planet.position);pring.rotation.set(1.15,.35,.25);scene.add(pring);
+  const moon=new T.Mesh(new T.SphereGeometry(16,32,32),new T.MeshStandardMaterial({color:0x8c99aa,roughness:1,fog:false}));
+  moon.position.set(-190,150,-300);scene.add(moon);
+
+  // platforms
+  const P=steps.map((s,i)=>new V(i*14,2+34*(mult(s.d)-1)/(mult(365)-1)+i*1.4,Math.sin(i*1.3)*12));
+  const rockMat=new T.MeshStandardMaterial({color:0x1d2838,roughness:.9,flatShading:true});
+  const plateMat=new T.MeshStandardMaterial({color:0x2b3d57,roughness:.55,metalness:.25,flatShading:true});
+  const COL={future:new T.Color(0x2e5272),done:new T.Color(0x00c46a),on:new T.Color(0x6dffbf)};
+  const picks=[],spin=[];
+  const plats=P.map((p,i)=>{
+    const g=new T.Group();g.position.copy(p);scene.add(g);
+    const top=new T.Mesh(new T.CylinderGeometry(3,2.4,1.2,6),rockMat);top.position.y=-.6;
+    const cone=new T.Mesh(new T.ConeGeometry(2.4,5+(i%3),6),rockMat);cone.rotation.x=Math.PI;cone.position.y=-1.2-(5+(i%3))/2;
+    const plate=new T.Mesh(new T.CylinderGeometry(2.72,2.72,.1,6),plateMat);plate.position.y=.03;
+    const rmat=new T.MeshBasicMaterial({color:COL.future.clone()});
+    const rg=new T.Group();rg.rotation.y=Math.PI/2;rg.position.y=.06;
+    const ring=new T.Mesh(new T.TorusGeometry(2.92,.09,6,6),rmat);ring.rotation.x=Math.PI/2;rg.add(ring);
+    g.add(top,cone,plate,rg);
+    const core=glow(0x00e07a,4,.55,new V(0,-1.4-(5+(i%3)),0),g,true);
+    [top,cone,plate].forEach(m=>{m.userData.i=i;picks.push(m)});
+    const deb=new T.Group();g.add(deb);
+    for(let k=0;k<3;k++){const r=new T.Mesh(new T.IcosahedronGeometry(.25+Math.random()*.3,0),rockMat);const a=k*2.1+i;r.position.set(Math.cos(a)*(4.2+k*.6),-1.5-k*.8,Math.sin(a)*(4.2+k*.6));deb.add(r)}
+    spin.push(deb);
+    return {g,rmat,core,label:null};
+  });
+  // dotted trail between platforms
+  const tr=[];for(let i=0;i<N-1;i++){const a=P[i],b=P[i+1],h=Math.max(3,b.y-a.y)+3;for(let k=1;k<14;k++){const t=k/14;const v=a.clone().lerp(b,t);v.y+=h*4*t*(1-t)+.6;tr.push(v.x,v.y,v.z)}}
+  const trg=new T.BufferGeometry();trg.setAttribute('position',new T.BufferAttribute(new Float32Array(tr),3));
+  scene.add(new T.Points(trg,new T.PointsMaterial({color:0x5dffb4,size:.22,transparent:true,opacity:.4,depthWrite:false})));
+
+  // beacon on the active platform
+  const beam=new T.Mesh(new T.CylinderGeometry(1.1,2.8,18,32,1,true),new T.MeshBasicMaterial({color:0x5dffb4,transparent:true,opacity:.07,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide}));
+  scene.add(beam);
+  const pl=new T.PointLight(0x5dffb4,1.4,22);scene.add(pl);
+
+  const roundRect=(x,a,b,w,h,r)=>{x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()};
+  const label=(s,i)=>{
+    const c=document.createElement('canvas');c.width=512;c.height=176;const x=c.getContext('2d');
+    roundRect(x,6,6,500,164,30);x.fillStyle='rgba(6,14,26,.84)';x.fill();x.lineWidth=4;x.strokeStyle='#00e07a';x.stroke();
+    x.fillStyle='#5dffb4';x.font='700 46px "Space Grotesk",Inter,sans-serif';x.fillText(`Step ${i} · Day ${s.d}`,32,70);
+    x.fillStyle='#e8f3ee';let fs=46;do{x.font=`600 ${fs}px Inter,sans-serif`;fs-=2}while(x.measureText(s.short).width>448&&fs>24);x.fillText(s.short,32,138);
+    const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.anisotropy=4;
+    const sp=new T.Sprite(new T.SpriteMaterial({map:t,transparent:true,depthWrite:false}));sp.scale.set(4.4,1.51,1);sp.position.set(0,5.4,0);return sp;
+  };
+  const fontsReady=document.fonts?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1500))]):Promise.resolve();
+  fontsReady.then(()=>plats.forEach((p,i)=>{p.label=label(steps[i],i);p.g.add(p.label)}));
+
+  // avatar
+  const av=(()=>{
+    const root=new T.Group(),body=new T.Group();root.add(body);
+    const suit=new T.MeshStandardMaterial({color:0xeef3f7,roughness:.55});
+    const green=new T.MeshStandardMaterial({color:0x00a862,roughness:.5});
+    const dark=new T.MeshStandardMaterial({color:0x1c2430,roughness:.7});
+    const skin=new T.MeshStandardMaterial({color:0xc98b62,roughness:.8});
+    const hair=new T.MeshStandardMaterial({color:0x1b1410,roughness:.9});
+    const add=(geo,mat,x,y,z,p=body)=>{const m=new T.Mesh(geo,mat);m.position.set(x,y,z);p.add(m);return m};
+    const legL=new T.Group(),legR=new T.Group();legL.position.set(-.2,.8,0);legR.position.set(.2,.8,0);body.add(legL,legR);
+    [legL,legR].forEach(l=>{add(new T.CylinderGeometry(.16,.15,.62,12),suit,0,-.31,0,l);add(new T.BoxGeometry(.3,.18,.42),dark,0,-.68,.05,l)});
+    add(new T.CylinderGeometry(.42,.38,.85,18),green,0,1.22,0);
+    add(new T.SphereGeometry(.42,18,12,0,6.2832,0,1.5708),green,0,1.64,0);
+    add(new T.CylinderGeometry(.4,.4,.14,18),dark,0,.84,0);
+    add(new T.BoxGeometry(.34,.22,.06),new T.MeshStandardMaterial({color:0x08140f,emissive:0x00e07a,emissiveIntensity:.8}),0,1.32,.4);
+    const armL=new T.Group(),armR=new T.Group();armL.position.set(-.52,1.58,0);armR.position.set(.52,1.58,0);body.add(armL,armR);
+    [armL,armR].forEach(a=>{add(new T.CylinderGeometry(.13,.12,.7,10),green,0,-.35,0,a);add(new T.SphereGeometry(.14,10,8),suit,0,-.74,0,a)});
+    add(new T.SphereGeometry(.33,24,18),skin,0,2.07,0);
+    add(new T.SphereGeometry(.345,24,18,0,6.2832,0,1.25),hair,0,2.09,-.01);
+    [-.11,.11].forEach(x=>add(new T.SphereGeometry(.045,8,8),dark,x,2.09,.3));
+    const mouth=add(new T.TorusGeometry(.07,.016,6,12,Math.PI),dark,0,1.98,.31);mouth.rotation.z=Math.PI;
+    add(new T.SphereGeometry(.56,32,24),new T.MeshStandardMaterial({color:0xaee9ff,transparent:true,opacity:.16,roughness:.05,metalness:.3,depthWrite:false}),0,2.07,0);
+    add(new T.TorusGeometry(.43,.07,10,28),suit,0,1.68,0).rotation.x=Math.PI/2;
+    add(new T.CylinderGeometry(.015,.015,.35,6),dark,.28,2.62,-.1);
+    const tip=add(new T.SphereGeometry(.06,10,8),new T.MeshBasicMaterial({color:0x5dffb4}),.28,2.82,-.1);
+    add(new T.BoxGeometry(.62,.72,.3),suit,0,1.27,-.5);
+    const flames=[-.18,.18].map(x=>{add(new T.CylinderGeometry(.08,.1,.16,10),dark,x,.85,-.5);const f=add(new T.ConeGeometry(.09,.55,10),new T.MeshBasicMaterial({color:0x6dffc8,transparent:true,opacity:.85,blending:T.AdditiveBlending,depthWrite:false}),x,.5,-.5);f.rotation.x=Math.PI;f.scale.set(1,.001,1);return f});
+    root.scale.setScalar(1.05);
+    return {root,body,armL,armR,legL,legR,flames,tip};
+  })();
+  scene.add(av.root);av.root.position.copy(P[0]);
+
+  const flat=(a,b)=>{const d=P[b].clone().sub(P[a]);d.y=0;return d.normalize()};
+  const fwd=i=>{const a=Math.min(i,N-2);return flat(a,a+1)};
+  let yaw=Math.atan2(P[1].x-P[0].x,P[1].z-P[0].z);av.root.rotation.y=yaw;
+  const setRings=i=>plats.forEach((p,j)=>{p.rmat.color.copy(j<i?COL.done:j===i?COL.on:COL.future);p.core.material.opacity=j<=i?.75:.3});
+  const putBeacon=i=>{beam.position.set(P[i].x,P[i].y+9,P[i].z);pl.position.set(P[i].x,P[i].y+3,P[i].z)};
+  setRings(0);putBeacon(0);
+
+  let mode='intro',followSince=0,jumpState=null,landedAt=0,narrow=false;
+  const viewDir=fwd(0).clone();
+  const camLook=new V(56,14,0);
+  cam.position.set(110,48,90);
+
+  const now=()=>performance.now()/1000;
+  const jump=(a,b)=>new Promise(res=>{
+    setRings(Math.min(a,b));
+    if(reduce){av.root.position.copy(P[b]);setRings(b);putBeacon(b);return res()}
+    const far=Math.abs(b-a)>1;
+    jumpState={a,b,t0:now(),dur:far?2.2:1.35,h:Math.max(3.5,P[b].y-P[a].y)+(far?7:3.5),y0:av.root.rotation.y,y1:Math.atan2(P[b].x-P[a].x,P[b].z-P[a].z),res};
+    beam.visible=false;
+  });
+  const lerpAng=(a,b,t)=>{let d=((b-a+Math.PI)%(2*Math.PI))-Math.PI;if(d<-Math.PI)d+=2*Math.PI;return a+d*t};
+
+  const update=(dt,t)=>{
+    s1.rotation.y+=dt*.004;s2.rotation.y+=dt*.004;planet.rotation.y+=dt*.02;
+    spin.forEach((d,i)=>d.rotation.y+=dt*(.25+i*.02));
+    beam.material.opacity=.06+.025*Math.sin(t*2);
+    let sq=1,flame=0,pos=av.root.position,dirTarget=fwd(cur);
+    if(jumpState){
+      const j=jumpState,e=t-j.t0,C=.24,F=j.dur,L=.28;
+      dirTarget=fwd(Math.min(j.a,j.b));
+      if(e<C){const q=e/C;sq=1-.24*Math.sin(q*Math.PI/2);av.root.rotation.y=lerpAng(j.y0,j.y1,q);pos.copy(P[j.a])}
+      else if(e<C+F){const k=(e-C)/F,ke=k<.5?2*k*k:1-((-2*k+2)**2)/2;
+        pos.copy(P[j.a]).lerp(P[j.b],ke);pos.y+=j.h*4*k*(1-k);
+        sq=1+.12*Math.sin(Math.min(1,k*3)*Math.PI);flame=1-Math.max(0,(k-.75)/.25);av.root.rotation.y=j.y1;
+        av.legL.rotation.x=av.legR.rotation.x=-.5*Math.sin(k*Math.PI);
+        av.armL.rotation.z=-.18-1.6*Math.sin(k*Math.PI);av.armR.rotation.z=.18+1.6*Math.sin(k*Math.PI)}
+      else if(e<C+F+L){const q=(e-C-F)/L;sq=1-.2*Math.sin(q*Math.PI);pos.copy(P[j.b]);av.legL.rotation.x=av.legR.rotation.x=0;av.armL.rotation.z=-.18;av.armR.rotation.z=.18}
+      else{pos.copy(P[j.b]);jumpState=null;setRings(j.b);putBeacon(j.b);beam.visible=true;landedAt=t;j.res()}
+    }else{
+      av.body.position.y=.05*Math.sin(t*2.2);
+      av.armL.rotation.x=.12*Math.sin(t*1.6);av.armR.rotation.x=-.12*Math.sin(t*1.6);
+      if(t-landedAt<1.2){const w=Math.sin((t-landedAt)/1.2*Math.PI*4)*(1-(t-landedAt)/1.2);av.armR.rotation.z=.18+2.4*Math.max(0,w)}
+    }
+    av.root.scale.set(1.05*(2-sq),1.05*sq,1.05*(2-sq));
+    av.flames.forEach(f=>f.scale.set(1,Math.max(.001,flame*(1+.35*Math.sin(t*45))),1));
+    av.tip.scale.setScalar(1+.3*Math.sin(t*5));
+
+    // camera
+    const k=reduce?1:1-Math.exp(-dt*(mode==='follow'?(t-followSince<3?1.1:2.2):1));
+    if(mode==='intro'){
+      const a=t*.06;const want=new V(56+Math.cos(a)*90,26+Math.sin(t*.13)*6,Math.sin(a)*90);
+      cam.position.lerp(want,k);camLook.lerp(new V(56,16,0),k);
+    }else{
+      viewDir.lerp(dirTarget,reduce?1:1-Math.exp(-dt*2)).normalize();
+      const side=new V().crossVectors(viewDir,new V(0,1,0)).normalize();
+      const want=pos.clone().addScaledVector(viewDir,narrow?-15:-10.5).add(new V(0,narrow?6.5:4.8,0)).addScaledVector(side,-2.2+.6*Math.sin(t*.25));
+      const look=pos.clone().add(new V(0,1.6,0)).addScaledVector(viewDir,5);
+      cam.position.lerp(want,k);camLook.lerp(look,reduce?1:1-Math.exp(-dt*3.2));
+    }
+    cam.lookAt(camLook);
+    plats.forEach((p,j)=>{if(p.label)p.label.visible=!(narrow&&mode==='follow'&&j===cur&&!jumpState)});
+  };
+
+  const applyView=()=>{
+    const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
+    ren.setSize(w,h,false);cam.aspect=w/h;
+    let ox=0,oy=0;narrow=w<700;
+    if(document.body.classList.contains('playing')){if(w>900)ox=Math.min(240,w*.17);else oy=h*.24}
+    cam.setViewOffset(w,h,ox,oy,w,h);cam.updateProjectionMatrix();
+  };
+  const ro=new ResizeObserver(applyView);ro.observe(canvas);applyView();
+
+  const ray=new T.Raycaster(),m2=new T.Vector2();let down=null;
+  canvas.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]});
+  canvas.addEventListener('pointerup',e=>{
+    if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6||!started)return;
+    const r=canvas.getBoundingClientRect();m2.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);
+    ray.setFromCamera(m2,cam);const hit=ray.intersectObjects(picks,false)[0];if(hit)goTo(hit.object.userData.i);
+  });
+
+  let last=now();
+  const frame=()=>{const t=now(),dt=Math.min(.05,t-last);last=t;update(dt,t);ren.render(scene,cam);requestAnimationFrame(frame)};
+  requestAnimationFrame(frame);
+  return {jump,follow:()=>{mode='follow';followSince=now();applyView()}};
+};
+
+try{if(window.THREE){const t=document.createElement('canvas');if(t.getContext('webgl')||t.getContext('experimental-webgl'))W3=makeWorld()}}catch(e){console.warn('3D unavailable',e);W3=null}
+if(!W3)document.body.classList.add('flat');
+$('loading').hidden=true;
+}
+</script>
+</body>
+</html>
