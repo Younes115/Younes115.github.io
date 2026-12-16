@@ -59,7 +59,7 @@ main section{pointer-events:none}
 @keyframes wheel{to{transform:translateY(12px);opacity:0}}
 
 /* launch */
-#launch{position:relative;height:340vh}
+#launch{position:relative;height:230vh}
 .stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .term{position:absolute;left:max(6vw,18px);bottom:9vh;width:min(560px,calc(100% - 36px));background:rgba(2,7,12,.86);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;overflow:hidden;font:14px/1.75 var(--mono);transition:opacity .5s,transform .5s;box-shadow:0 30px 80px rgba(0,0,0,.5)}
 .term.gone{opacity:0;transform:translateY(24px)}
@@ -149,6 +149,50 @@ main section{pointer-events:none}
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}
 .reveal.vis{opacity:1;transform:none}
 
+/* hero project shortcuts */
+.pk{margin:22px 0 10px;font:600 14px var(--mono);letter-spacing:.04em;color:var(--soft)}
+.pcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:6px}
+.pcards a{display:block;padding:12px 14px;border:1px solid rgba(255,255,255,.12);border-left:4px solid var(--k);border-radius:12px;background:rgba(7,14,26,.7);text-decoration:none;color:var(--ink);transition:transform .25s,background .25s}
+.pcards a:hover{transform:translateY(-3px);background:rgba(15,25,40,.85)}
+.pcards b{display:block;font:700 17px "Space Grotesk",sans-serif;color:var(--k)}
+.pcards span{font-size:14px;color:var(--soft)}
+
+/* case study */
+.case{position:relative;padding:44px 0 96px;background:linear-gradient(90deg,var(--card) 0,var(--card) 44%,rgba(3,5,11,0) 64%)}
+.col{max-width:640px;margin:0 18px 0 max(6vw,18px)}
+.ovw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 26px;padding:22px;border:1px solid var(--line2);border-radius:18px;background:var(--tint)}
+.ovw h5{font:700 12.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin:0 0 8px}
+.ovw p{margin:0;font-size:15px;color:#d6e2e8}
+.ovw .chips,.ovw .go{margin:0}
+.ch{font-size:clamp(24px,2.4vw,30px);margin:46px 0 18px}
+.feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ft{padding:16px;border:1px solid var(--line2);border-radius:14px;background:rgba(255,255,255,.03);transition:border-color .3s,transform .3s}
+.ft:hover{border-color:var(--acc);transform:translateY(-3px)}
+.fi{display:block;width:34px;color:var(--acc);margin-bottom:10px}
+.fi svg{display:block;width:100%;height:auto}
+.ft h4{font-size:17px;margin-bottom:6px}
+.ft p{font-size:14px;color:var(--soft);margin:0;line-height:1.5}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:21px;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--acc),transparent)}
+.tli{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;margin-bottom:24px}
+.tlm{position:relative;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--btn);color:var(--on);font:800 14px var(--mono);box-shadow:0 0 18px var(--acc)}
+.tlc{padding:16px 18px 4px;border:1px solid var(--line2);border-radius:16px;background:rgba(255,255,255,.03)}
+.tlc h4{font-size:21px;margin:2px 0 10px}
+.tlc p{font-size:15.5px;color:#d3e0e6}
+.quests{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.qc{--acc:var(--qa);--tint:color-mix(in srgb,var(--qa) 12%,transparent);--line2:color-mix(in srgb,var(--qa) 35%,transparent);--btn:var(--qa);padding:18px 18px 6px;border:1px solid var(--line2);border-radius:16px;background:rgba(255,255,255,.03)}
+.qh{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.qi{width:42px;flex:none;color:var(--qa)}
+.qi svg{display:block;width:100%;height:auto}
+.qh h4{font-size:19px}
+.qt{font:600 15px "Space Grotesk",sans-serif;color:var(--qa);margin-bottom:6px}
+.qc p{font-size:14.5px;color:#d3e0e6}
+.t-river .ft,.t-river .tlc{border-radius:6px}
+.t-river .tlm{border-radius:6px;font:400 20px "Bebas Neue",Impact,sans-serif}
+.t-river .tlc h4,.t-river .ft h4{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:26px;letter-spacing:.02em}
+.t-care .ft,.t-care .tlc,.t-care .ovw{border-radius:24px}
+.t-sparc .tlc h4,.t-sparc .ft h4{font-family:var(--mono);letter-spacing:-.02em}
+
 /* contact */
 #contact{min-height:100vh;display:flex;align-items:center;padding:110px max(6vw,18px) 80px;background:linear-gradient(90deg,rgba(3,5,11,.94),rgba(3,5,11,.7) 55%,rgba(3,5,11,.2))}
 #contact .in{max-width:900px}
@@ -230,10 +274,13 @@ body.flat .poster{min-height:auto;padding-top:80px}
   .term .body{min-height:212px;padding:12px 14px}
   .cd{right:auto;left:50%;transform:translateX(-50%);top:12vh}
   .cap{top:20vh;transform:none}
-  .poster{min-height:150vh;min-height:150svh;padding-bottom:40px;background:linear-gradient(0deg,rgba(3,5,11,.95),rgba(3,5,11,.75) 48%,rgba(3,5,11,0) 72%)}
+  .poster{min-height:125vh;min-height:125svh;padding-bottom:40px;background:linear-gradient(0deg,rgba(3,5,11,.95),rgba(3,5,11,.75) 48%,rgba(3,5,11,0) 72%)}
   .logo{font-size:clamp(48px,14vw,80px)}
   .t-river .logo{font-size:clamp(62px,18vw,100px)}
   .eps{grid-auto-columns:78%}
+  .case{background:var(--card)}
+  .ovw,.feats,.quests{grid-template-columns:1fr}
+  .col{margin:0 16px}
   .cue{display:none}
   .viewer{width:100%;max-width:none;height:100%;max-height:none;border-radius:0;border:0}
   .vin{max-height:100%;height:100%}
@@ -264,7 +311,13 @@ body.flat .poster{min-height:auto;padding-top:80px}
   <div class="in pe">
     <div class="kicker">Season 2026 · now streaming</div>
     <h1>Younes Aiman<span>Full-stack engineer in Cairo, backend first. I build the systems behind products and the apps on top of them.</span></h1>
-    <p class="lead">This year I went from a team graduation project to running three client systems at once. It plays as a season: three series, ordered by what mattered most, then the side quests. One percent better, every day.</p>
+    <p class="pk">Featured projects: jump straight in, or launch the season and watch it as a story.</p>
+    <div class="pcards">
+      <a href="#sparc" style="--k:#22d3ee"><b>S01 · SPARC</b><span>AI-native ERP · graduation project</span></a>
+      <a href="#river" style="--k:#f87171"><b>S02 · River Health Club</b><span>Gym system · live client</span></a>
+      <a href="#care" style="--k:#2dd4bf"><b>S03 · CareDrive</b><span>Transport apps · intern → full-stack</span></a>
+      <a href="#side" style="--k:#a78bfa"><b>+ 4 side quests</b><span>POS, booking, chat, APIs</span></a>
+    </div>
     <div class="nums">
       <div><b>182</b><span>pull requests merged since October</span></div>
       <div><b>3</b><span>client products: a gym ERP and two mobile apps</span></div>
@@ -352,6 +405,9 @@ const ICONS={
  register:'<rect x="6" y="22" width="36" height="18" rx="2"/><rect x="12" y="8" width="20" height="11" rx="1"/><path d="M12 29h5M21 29h5M30 29h5M12 34h5M21 34h5"/>',
  chat:'<path d="M8 8h22a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H17l-8 7v-7H8a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4z"/><path d="M40 18v12a4 4 0 0 1-4 4h-2v6l-7-6h-7"/>',
  offer:'<rect x="6" y="15" width="36" height="25" rx="3"/><path d="M17 15v-4a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v4M6 26h36M21 26v4h6v-4"/>',
+ bell:'<path d="M12 34V22a12 12 0 0 1 24 0v12l3 4H9l3-4zM20 42a4 4 0 0 0 8 0"/>',
+ shield:'<path d="M24 5l15 6v11c0 10-7 17-15 21C16 39 9 32 9 22V11z"/><path d="m17 24 5 5 9-10"/>',
+ doc:'<path d="M12 5h17l9 9v29H12z"/><path d="M29 5v9h9M18 24h14M18 31h14M18 38h8"/>',
  braces:'<path d="M18 8c-5 0-6 3-6 7v4c0 3-2 5-5 5 3 0 5 2 5 5v4c0 4 1 7 6 7M30 8c5 0 6 3 6 7v4c0 3 2 5 5 5-3 0-5 2-5 5v4c0 4-1 7-6 7"/>'
 };
 const icon=k=>`<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]}</svg>`;
@@ -361,6 +417,10 @@ const SERIES=[
   meta:['Graduation project','Nov 2025 – May 2026','3 episodes','Team of four'],
   logline:'Where my 2026 took off. SPARC is our graduation project, an AI-native ERP. The repo is led by Omar; I was the second-biggest contributor, working on the backend.',
   stats:[['98','commits'],['10','merged PRs'],['6','modules']],note:'The backend of an AI-native ERP',
+  what:'An AI-native, extensible ERP: core, sales, purchase, warehouse, analytics and AI-agent modules in one system. Our graduation project.',
+  role:'Backend developer on a team of four and the second-biggest contributor: 98 commits, 10 merged PRs. The repo is led by Omar.',
+  stack:['AdonisJS','PostgreSQL','TypeScript','Japa','Docker'],code:'Private repository',
+  feats:[['server','Sales and purchase APIs','Backend endpoints for two of the core ERP modules.'],['chart','Analytics endpoints','Sales, purchasing, inventory and discount impact.'],['tests','Test-suite refactor','Shared fixtures, transactions and a few golden rules across modules.'],['doc','Risk report','Integration risks of the sales module, with sequence diagrams of key flows.']],
   eps:[
    {t:'Six modules, one system',when:'Nov 2025',icon:'modules',teaser:'Core, sales, purchase, warehouse, analytics and an AI agent.',tag:'Team project, private repo',
     p:['SPARC is an ERP with core, sales, purchase, warehouse, analytics and AI-agent modules, built on AdonisJS and PostgreSQL. On a team of four I worked on the backend, including the sales and purchase APIs.','It was my first time on a codebase this size, with other people\'s modules to respect and my own to keep tidy.'],
@@ -378,6 +438,10 @@ const SERIES=[
   meta:['Client project','Since 5 Oct 2026','4 episodes','Live'],
   logline:'A real client and a real system. River Health Club needed more than a website, so I\'m building their whole operation, in Arabic, right to left.',
   stats:[['64','merged PRs'],['RTL','Arabic first'],['1','site live today']],note:'A whole club, in one system',
+  what:'The whole operation of a gym in one Arabic, right-to-left system: website, member portal, reception, refunds and finance.',
+  role:'Full-stack developer for the client, building it end to end, from the database to the screens. 64 merged PRs since October.',
+  stack:['AdonisJS 6','Inertia','React','PostgreSQL','TypeScript'],links:[['riverhealthclub.com','https://riverhealthclub.com/']],
+  feats:[['browser','Public website','Live today at riverhealthclub.com.'],['qr','Member portal','A personal QR code for every member.'],['register','Reception desk','Check-in by QR or ID card, and walk-in sessions sold on the spot.'],['shield','Refunds and audit log','Refunds need an admin\'s approval, and sensitive actions are logged.'],['coins','Finance dashboard','The club\'s figures in one place, with Excel export.'],['git','Review-driven history','Every review finding lands as its own fix commit.']],
   eps:[
    {t:'Doors open',when:'Oct 2026',icon:'browser',teaser:'The public site is live at riverhealthclub.com.',
     p:['First the club\'s face on the web: a public site that\'s live today, on the same AdonisJS 6 and Inertia stack as everything behind it.'],
@@ -398,6 +462,10 @@ const SERIES=[
   meta:['Intern, then full-stack','Since 20 Oct 2026','5 episodes','Private'],
   logline:'A transport platform built to move people safely, whatever the trip. I joined as an intern, backend first: rebuilding the backend and building both mobile apps. Two months later, the internship became a job offer as a full-stack engineer.',
   stats:[['2','months as an intern'],['118','merged PRs on the apps'],['1','full-stack job offer']],note:'From intern to full-stack in two months',
+  what:'A transport platform built to move people safely, whatever the trip: a backend, a passenger app and a driver app.',
+  role:'Joined as an intern on 20 October 2026, backend first. Two months later: a job offer as a full-stack engineer.',
+  stack:['Node.js','TypeScript','Expo','React Native','Firebase','Google Routes API'],code:'Private client code',
+  feats:[['server','Backend rebuild','The APIs and data behind trips, tracking and notifications.'],['route','Live ride tracking','Predicted motion, route snapping and accurate ETAs.'],['bell','Push notifications','Android and iOS, with a notification centre grouped by day.'],['wheel','Driver app','NFC wristband check-in and out, and trip requests to accept, reject or withdraw.'],['rocket','Store releases','EAS builds, signing, TestFlight and App Store submission.'],['offer','Intern to full-stack','A job offer two months in.']],
   eps:[
    {t:'Rebuilding the engine',when:'Oct 2026',icon:'server',teaser:'Day one as an intern: the APIs and data behind every trip.',tag:'Internship, private project',
     p:['I joined as an intern with my focus on the backend, and I was trusted with rebuilding it: the APIs and data behind trips, tracking and notifications.','An internship, but real work from the first week.'],
@@ -447,6 +515,14 @@ const epCard=(s,e,i)=>`<button class="ep" type="button" data-s="${s.id}" data-i=
   <span class="thumb"><span class="en">${s.side?String(i+1).padStart(2,'0'):'E'+(i+1)}</span>${icon(e.icon)}<span class="playi" aria-hidden="true">▶</span></span>
   <span class="eb"><span class="em">${esc(s.side?e.name:'Episode '+(i+1))} · ${esc(e.when)}</span><span class="et">${esc(e.t)}</span><span class="ed">${esc(e.teaser)}</span></span>
   <span class="wbar" aria-hidden="true"><b></b></span></button>`;
+const chipsH=a=>`<div class="chips">${a.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`;
+const linksH=l=>l?`<div class="go">${l.map(([t,u])=>`<a href="${esc(u)}">${esc(t)} ↗</a>`).join('')}</div>`:'';
+const tlItem=(s,e,i)=>`<li class="tli reveal"><span class="tlm">E${i+1}</span><div class="tlc">
+  <div class="em">Episode ${i+1} · ${esc(e.when)}</div><h4>${esc(e.t)}</h4>
+  ${e.p.map(x=>`<p>${esc(x)}</p>`).join('')}
+  <div class="lesson"><b>+1%</b><span>${esc(e.l)}</span></div>${e.extra||''}${chipsH(e.s)}${linksH(e.links)}</div></li>`;
+const questCard=(s,e,i)=>`<article class="qc reveal" style="--qa:${e.acc}"><div class="qh"><span class="qi">${icon(e.icon)}</span><div><div class="em">${esc(e.when)}</div><h4>${esc(e.name)}</h4></div></div>
+  <p class="qt">${esc(e.t)}</p><p>${esc(e.p[0])}</p><div class="lesson"><b>+1%</b><span>${esc(e.l)}</span></div>${chipsH(e.s)}${linksH(e.links)}</article>`;
 $('seriesRoot').innerHTML=SERIES.map((s,k)=>`
 <section class="series ${s.theme}" id="${s.id}" data-scene="w${k}" aria-labelledby="${s.id}-h">
   <div class="poster"><div class="in pe reveal">
@@ -456,11 +532,19 @@ $('seriesRoot').innerHTML=SERIES.map((s,k)=>`
     <div class="meta">${s.meta.map(m=>`<span>${esc(m)}</span>`).join('')}</div>
     <p class="logline">${esc(s.logline)}</p>
     <div class="stats">${s.stats.map(([b,t])=>`<div><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join('')}</div>
-    <div class="row"><button class="btn play" type="button" data-s="${s.id}" data-i="0">▶ ${s.side?'Play the first quest':'Play episode 1'}</button><a class="btn ghost" href="#${s.id}-eps">All ${s.eps.length} ${s.side?'quests':'episodes'} ↓</a></div>
+    <div class="row"><a class="btn play" href="#${s.id}-case">${s.side?'See the quests':'Read the case study'} ↓</a><button class="btn ghost" type="button" data-s="${s.id}" data-i="0">▶ Watch as a series</button></div>
   </div></div>
-  <div class="band pe" id="${s.id}-eps"><div class="bandin">
-    <h3>${s.side?'The quests':'Episodes'}<span>${esc(s.note)}</span></h3>
-    <div class="eps">${s.eps.map((e,i)=>epCard(s,e,i)).join('')}</div>
+  <div class="case" id="${s.id}-case"><div class="col pe">
+    ${s.side?'':`<div class="ovw reveal">
+      <div><h5>What it is</h5><p>${esc(s.what)}</p></div>
+      <div><h5>My role</h5><p>${esc(s.role)}</p></div>
+      <div><h5>Stack</h5>${chipsH(s.stack)}</div>
+      <div><h5>${s.links?'See it live':'Code'}</h5>${s.links?linksH(s.links):`<p>${esc(s.code)}</p>`}</div>
+    </div>
+    <h3 class="ch reveal">What I built</h3>
+    <div class="feats">${s.feats.map(([ic,t,d])=>`<div class="ft reveal"><span class="fi">${icon(ic)}</span><h4>${esc(t)}</h4><p>${esc(d)}</p></div>`).join('')}</div>`}
+    <h3 class="ch reveal">${s.side?'The quests':'The story, episode by episode'}</h3>
+    ${s.side?`<div class="quests">${s.eps.map((e,i)=>questCard(s,e,i)).join('')}</div>`:`<ol class="tl">${s.eps.map((e,i)=>tlItem(s,e,i)).join('')}</ol>`}
   </div></div>
 </section>`).join('');
 
